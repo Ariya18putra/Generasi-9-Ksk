@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wastah Play - Official KSK 9</title>
+    <style>
+        :root { --primary: #1a237e; --secondary: #00bcd4; --accent: #ffd700; --bg: #f1f5f9; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: var(--bg); color: var(--text); }
+        header { background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%); color: white; padding: 40px 20px; text-align: center; }
+        header img { width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--accent); margin-bottom: 10px; object-fit: cover; }
+        .container { max-width: 950px; margin: -30px auto 50px; padding: 25px; background: white; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .section { display: none; }
+        .active { display: block; }
+        
+        .id-card { background: white; border: 2px solid var(--primary); border-radius: 15px; padding: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 20px; }
+        .id-avatar { width: 65px; height: 65px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; }
+
+        .schedule-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
+        .schedule-table th, .schedule-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .schedule-table th { background: var(--primary); color: white; }
+
+        .exam-header { background: #1a237e; color: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        #timer { font-size: 24px; color: #ef4444; font-weight: bold; text-align: center; background: #fff; padding: 5px 15px; border-radius: 8px; border: 2px solid #ef4444; }
+        .badge-mapel { background: var(--accent); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; position: absolute; top: -10px; right: 10px; }
+        .q-box { position: relative; background: #fff; border: 1px solid #ddd; padding: 25px 20px 20px; border-radius: 12px; margin-top: 20px; }
+        .q-narasi { background: #fff9c4; padding: 15px; border-radius: 8px; font-style: italic; margin-bottom: 15px; border-left: 5px solid #fbc02d; font-size: 14px; }
+        
+        button { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s; }
+        button:hover { background: var(--secondary); }
+        .option-btn { background: white; color: var(--text); border: 1px solid #e2e8f0; text-align: left; margin: 8px 0; padding: 15px; font-weight: normal; width: 100%; cursor: pointer; }
+        
+        .score-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .score-table th, .score-table td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        .materi-card { background:#fff; border-radius:12px; padding:20px; border:1px solid #ddd; margin-bottom:15px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://autoresbot.com/tmp_files/81217ca6-5ef3-4fa4-9d03-b4c74ff7631d.jpg" alt="Logo KSK">
+    <h1>Kelas Generasi 9</h1>
+    <p>Komunitas Sharing Kepenulisan</p>
+</header>
+
+<div class="container">
+    <div id="sec-login" class="section active">
+        <h2>Pendaftaran Ulang</h2>
+        <input type="text" id="in-nama" placeholder="Nama Lengkap" style="width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ddd;">
+        <input type="number" id="in-umur" placeholder="Umur" style="width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ddd;">
+        <input type="text" id="in-wa" placeholder="Nomor WhatsApp" style="width:100%; padding:12px; margin:8px 0; border-radius:8px; border:1px solid #ddd;">
+        <button onclick="login()">Masuk Ruang Kelas</button>
+    </div>
+
+    <div id="sec-dash" class="section">
+        <div class="id-card">
+            <div class="id-avatar" id="id-initial">?</div>
+            <div>
+                <div id="id-nama" style="font-size: 20px; font-weight: bold;"></div>
+                <div id="id-wa" style="font-size: 14px; color: #64748b;"></div>
+                <div style="font-size: 12px; margin-top: 5px;"><span style="background: var(--accent); padding: 2px 8px; border-radius: 10px;">Generasi 9 Peserta</span></div>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <button onclick="show('sec-materi')">📖 Rangkuman Materi</button>
+            <button onclick="show('sec-jadwal')">📅 Jadwal Terperinci</button>
+            <button onclick="show('sec-nilai-info')">📊 Bobot Penilaian</button>
+            <button onclick="show('sec-auth')">✍️ Ujian Akhir</button>
+        </div>
+    </div>
+
+    <div id="sec-materi" class="section">
+        <button onclick="show('sec-dash')" style="width:auto; padding:8px 15px; background:#64748b; margin-bottom:25px; border-radius:8px; border:none; color:white; cursor:pointer;">← Kembali</button>
+        <h2>Rangkuman Materi</h2>
+        <div class="materi-card">
+            <h3>Sastra Umum</h3><p>Mempelajari sejarah sastra dari periodisasi Balai Pustaka hingga kontemporer, serta genre-genre imajinatif seperti Prosa, Puisi, dan Drama.</p>
+            <h3>Bahasa Indonesia</h3><p>Analisis mendalam terhadap struktur puisi (diksi & majas), prosa (plot & penokohan), dan naskah drama (kramagung & wawancang).</p>
+            <h3>Linguistik Dasar</h3><p>Studi sistem bunyi bahasa (Fonologi), unit terkecil kata (Morfologi), tata kalimat (Sintaksis), dan ilmu makna (Semantik).</p>
+        </div>
+    </div>
+
+    <div id="sec-jadwal" class="section">
+        <button onclick="show('sec-dash')" style="width:auto; padding:8px 15px; background:#64748b; margin-bottom:25px; border-radius:8px; border:none; color:white; cursor:pointer;">← Kembali</button>
+        <h2>Jadwal Kegiatan Terperinci</h2>
+        <table class="schedule-table">
+            <thead>
+                <tr><th>Hari / Tanggal</th><th>Waktu (WIB)</th><th>Mata Pelajaran</th><th>Materi</th><th>Pemateri</th></tr>
+            </thead>
+            <tbody>
+                <tr><td rowspan="3"><b>Hari 1</b><br>31 Jan 2026</td><td>19.30 - 20.00</td><td>Orientasi</td><td>Perkenalan</td><td>Siti Khotijah</td></tr>
+                <tr><td>20.00 - 20.30</td><td>Sastra Umum</td><td>Jenis-jenis Sastra</td><td>Ariya Saputra</td></tr>
+                <tr><td>20.30 - 21.00</td><td>Linguistik Dasar</td><td>Morfologi</td><td>Ariya Saputra</td></tr>
+                <tr><td rowspan="3"><b>Hari 2</b><br>01 Feb 2026</td><td>19.30 - 20.00</td><td>Sastra Umum</td><td>Sejarah Sastra</td><td>Vian Wahyudi</td></tr>
+                <tr><td>20.00 - 20.30</td><td>Bahasa Indonesia</td><td>Puisi</td><td>Vian Wahyudi</td></tr>
+                <tr><td>20.30 - 21.00</td><td>Bahasa Indonesia</td><td>Prosa</td><td>Cindy Andika F.</td></tr>
+                <tr><td rowspan="3"><b>Hari 3</b><br>02 Feb 2026</td><td>19.30 - 20.00</td><td>Bahasa Indonesia</td><td>Drama</td><td>Reyhan Arrasuli</td></tr>
+                <tr><td>20.00 - 20.30</td><td>Linguistik Dasar</td><td>Sintaksis</td><td>Nashrul Mu'minin</td></tr>
+                <tr><td>20.30 - 21.00</td><td>Linguistik Dasar</td><td>Semantik</td><td>Nashrul Mu'minin</td></tr>
+                <tr><td rowspan="2"><b>Hari 4</b><br>03 Feb 2026</td><td>19.30 - 20.30</td><td>Linguistik Dasar</td><td>Fonologi</td><td>Widya Novita Sari</td></tr>
+                <tr><td>20.30 - 21.30</td><td>Evaluasi</td><td>UJIAN AKHIR</td><td>All Pemateri</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="sec-nilai-info" class="section">
+        <button onclick="show('sec-dash')" style="width:auto; padding:8px 15px; background:#64748b; margin-bottom:25px; border-radius:8px; border:none; color:white; cursor:pointer;">← Kembali</button>
+        <h2>Bobot Penilaian Generasi 9</h2>
+        <div class="materi-card">
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 10px 0; border-bottom: 1px solid #f9f9f9;">✅ <b>Tugas Mandiri:</b> 30%</li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #f9f9f9;">✅ <b>Karya Orisinal:</b> 40%</li>
+                <li style="padding: 10px 0; border-bottom: 1px solid #f9f9f9;">✅ <b>Keaktifan di Grup:</b> 20%</li>
+                <li style="padding: 10px 0;">✅ <b>Kehadiran Sesi:</b> 10%</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="sec-auth" class="section">
+        <button onclick="show('sec-dash')" style="width:auto; padding:8px 20px; background:#64748b; margin-bottom:25px; border-radius:8px; border:none; color:white; cursor:pointer;">← Kembali</button>
+        <h2 style="margin-top:0;">Otorisasi Ujian (Private)</h2>
+        <div style="width: 100%; margin: 0 auto;">
+            <input type="password" id="exam-pass" placeholder="Masukkan Sandi Private" 
+                style="width:100%; padding:14px; margin-bottom:15px; border-radius:10px; border:2px solid #e2e8f0; font-size:16px; box-sizing:border-box; outline:none;">
+            <button onclick="authExam()" style="width:100%; padding:14px; background:#1a237e; color:white; border:none; border-radius:10px; font-weight:bold; font-size:16px; cursor:pointer;">
+                Mulai Pengerjaan
+            </button>
+        </div>
+    </div>
+
+    <div id="sec-exam" class="section">
+        <div class="exam-header">
+            <div>
+                <div style="font-size: 14px; opacity: 0.9;" id="ex-user-nama">Peserta: -</div>
+                <div style="font-weight: bold;" id="ex-soal-pos">Soal: 1 / 20</div>
+            </div>
+            <div id="timer">30s</div>
+        </div>
+        
+        <div class="q-box">
+            <span id="q-badge" class="badge-mapel">MAPEL</span>
+            <div id="q-narasi" class="q-narasi"></div>
+            <p id="q-text" style="font-weight: bold; font-size: 1.1rem; margin-top: 0;"></p>
+            <div id="q-options"></div>
+        </div>
+    </div>
+
+    <div id="sec-res" class="section">
+        <div style="text-align: center; background: white; padding: 30px; border-radius: 20px; border: 3px dashed var(--primary);">
+            <h2>HASIL EVALUASI AKHIR</h2>
+            <p id="res-id" style="font-weight: bold;"></p>
+            <table class="score-table">
+                <tr><th>Kategori Pelajaran</th><th>Skor</th></tr>
+                <tr><td>Sastra Umum</td><td id="s-sastra">0</td></tr>
+                <tr><td>Bahasa Indonesia</td><td id="s-bahasa">0</td></tr>
+                <tr><td>Linguistik Dasar</td><td id="s-ling">0</td></tr>
+                <tr style="background: var(--accent); font-weight: bold;"><td>NILAI AKHIR</td><td id="s-total">0</td></tr>
+            </table>
+            <button onclick="window.open('https://form.svhrt.com/697c2ab05469c0f212de7841')" style="background:#10b981; margin-top:20px;">Kirim Bukti Screenshot</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let uData = {}, curQ = 0, clock, timeLeft = 30;
+    let counts = { sastra: {c:0, t:5}, bahasa: {c:0, t:7}, ling: {c:0, t:8} };
+
+    const bank = [
+        { mapel: "Sastra Umum", mat: "Sejarah", n: "Ditemukan sebuah manuskrip dari tahun 1920 yang isinya sangat patuh pada nilai-nilai adat tradisional dan tidak mengandung kritik terhadap pemerintah kolonial akibat pengawasan lembaga sensor resmi.", q: "Karya ini merupakan representasi dari kebijakan literasi angkatan...", options: ["Angkatan 45", "Balai Pustaka", "Pujangga Baru", "Angkatan 66", "Era Reformasi"], correct: 1, type: "sastra" },
+        { mapel: "Sastra Umum", mat: "Jenis Sastra", n: "Seorang kritikus menganalisis teks yang memiliki struktur naratif panjang dengan tokoh dan alur, namun setiap barisnya menggunakan rima internal dan diksi yang sangat puitis.", q: "Teks tersebut secara akademis diklasifikasikan sebagai...", options: ["Drama Absurd", "Puisi Murni", "Prosa Liris", "Esai Kritik", "Mantra"], correct: 2, type: "sastra" },
+        { mapel: "Sastra Umum", mat: "Sejarah", n: "Pada pertengahan 1940-an, muncul gerakan sastra yang membuang gaya bahasa mendayu-dayu dan memilih gaya bahasa yang frontal, lugas, serta mengejawantahkan kemanusiaan universal.", q: "Penyair yang menjadi simbol pemberontakan estetika ini adalah...", options: ["Marah Rusli", "Sutan Takdir", "Chairil Anwar", "HB Jassin", "Pramoedya Ananta Toer"], correct: 2, type: "sastra" },
+        { mapel: "Sastra Umum", mat: "Jenis Sastra", n: "Sebuah karya sastra menceritakan tragedi sosial melalui dialog-dialog antar-tokoh yang dirancang untuk diwujudkan dalam pementasan panggung.", q: "Apa unsur formal yang menjadi identitas utama karya tersebut?", options: ["Imaji auditif", "Tipografi", "Wawancang (Dialog)", "Bait dan Larik", "Rima Akhir"], correct: 2, type: "sastra" },
+        { mapel: "Sastra Umum", mat: "Jenis Sastra", n: "Cerita rakyat tradisional menyebar secara anonim dari generasi ke generasi melalui penuturan langsung tanpa naskah cetak pada mulanya.", q: "Bentuk penyebaran karya ini disebut sebagai sastra...", options: ["Digital", "Modern", "Lisan", "Cetak", "Terjemahan"], correct: 2, type: "sastra" },
+        { mapel: "Bahasa Indonesia", mat: "Puisi", n: "Perhatikan larik: 'Kesedihan ini adalah samudera yang menelan kapal-kapal harapanku'.", q: "Majas yang digunakan dalam konstruksi kalimat tersebut adalah...", options: ["Personifikasi", "Metafora", "Hiperbola", "Litotes", "Ironi"], correct: 1, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Puisi", n: "Penyair secara sadar menggunakan diksi 'Mampus' daripada 'Mati' untuk mendapatkan efek ekspresi yang sangat kasar dan frontal.", q: "Pilihan sadar terhadap kata-kata dalam puitika ini disebut...", options: ["Rima", "Diksi", "Imaji", "Tipografi", "Larik"], correct: 1, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Prosa", n: "Narasi sebuah cerpen dimulai dari adegan kematian tokoh utama, kemudian alur berputar kembali ke masa lalu untuk menjelaskan peristiwa penyebabnya.", q: "Teknik plot yang digunakan dalam struktur narasi tersebut adalah...", options: ["Alur Maju", "Alur Mundur (Flashback)", "Alur Campuran", "Alur Statis", "Alur Linier"], correct: 1, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Prosa", n: "Muncul seorang tokoh yang bertindak sebagai penengah dan melerai perselisihan antara tokoh protagonis dan antagonis.", q: "Tokoh tersebut dikategorikan sebagai...", options: ["Sampingan", "Figuran", "Tritagonis", "Utama", "Pembantu"], correct: 2, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Prosa", n: "Penulis mendeskripsikan suasana pasar tradisional dengan detail aroma amis dan riuh rendah suara tawar-menawar.", q: "Unsur intrinsik yang paling dominan dibangun di sini adalah...", options: ["Tema", "Alur", "Latar (Setting)", "Amanat", "Gaya"], correct: 2, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Drama", n: "Seorang aktor berbicara pada dirinya sendiri mengungkapkan rahasia hatinya kepada penonton.", q: "Teknik pengungkapan batin ini disebut...", options: ["Dialog Terbuka", "Prolog", "Monolog", "Epilog", "Narasi"], correct: 2, type: "bahasa" },
+        { mapel: "Bahasa Indonesia", mat: "Drama", n: "Dalam naskah tertulis: '(Sambil menggenggam tangan dengan gemetar dan menatap tajam ke arah lawan bicara)'.", q: "Petunjuk teknis tindakan aktor tersebut disebut...", options: ["Wawancang", "Kramagung", "Prolog", "Epilog", "Narasi"], correct: 1, type: "bahasa" },
+        { mapel: "Linguistik", mat: "Fonologi", n: "Bunyi /p/ dan /b/ menjadi pembeda makna yang krusial pada pasangan kata seperti 'Paku' dan 'Baku'.", q: "Unit bunyi terkecil pembeda makna ini disebut...", options: ["Morfem", "Fonem", "Frasa", "Klausa", "Kata"], correct: 1, type: "ling" },
+        { mapel: "Linguistik", mat: "Fonologi", n: "Bidang linguistik yang mempelajari sifat fisik bunyi bahasa dan bagaimana bunyi dihasilkan oleh alat ucap.", q: "Bidang ini disebut...", options: ["Fonemik", "Fonetik", "Morfologi", "Sintaksis", "Semantik"], correct: 1, type: "ling" },
+        { mapel: "Linguistik", mat: "Morfologi", n: "Kata 'Kemanusiaan' terbentuk melalui proses penggabungan morfem dasar 'Manusia' dengan imbuhan ke-an.", q: "Proses pembentukan kata ini diklasifikasikan sebagai...", options: ["Reduplikasi", "Komposisi", "Afiksasi", "Sintaksis", "Semantik"], correct: 2, type: "ling" },
+        { mapel: "Linguistik", mat: "Morfologi", n: "Unit gramatikal terkecil dalam bahasa yang sudah mengandung makna atau fungsi gramatikal tertentu.", q: "Unit tersebut disebut...", options: ["Fonem", "Morfem", "Kata", "Frasa", "Klausa"], correct: 1, type: "ling" },
+        { mapel: "Linguistik", mat: "Sintaksis", n: "Analisis terhadap kalimat: 'Peserta sedang mengerjakan ujian dengan serius'.", q: "Susunan struktur sintaksis kalimat tersebut memiliki pola dasar...", options: ["S-P", "S-P-O", "S-P-O-Pel", "S-P-K", "P-S"], correct: 3, type: "ling" },
+        { mapel: "Linguistik", mat: "Sintaksis", n: "Satuan bahasa yang terdiri dari gabungan kata yang bersifat non-predikatif.", q: "Satuan tersebut dikenal sebagai...", options: ["Klausa", "Kalimat", "Frasa", "Morfem", "Fonem"], correct: 2, type: "ling" },
+        { mapel: "Linguistik", mat: "Semantik", n: "Dalam kalimat 'Ia menjadi tangan kanan direktur', kata 'tangan kanan' bermakna 'orang kepercayaan'.", q: "Jenis makna yang muncul berdasarkan asosiasi tersebut adalah...", options: ["Denotatif", "Konotatif", "Leksikal", "Kamus", "Sebenarnya"], correct: 1, type: "ling" },
+        { mapel: "Linguistik", mat: "Semantik", n: "Kata 'Bisa' (racun) dan 'Bisa' (sanggup) memiliki bentuk tulisan yang sama namun makna berbeda.", q: "Hubungan makna ini disebut...", options: ["Sinonim", "Antonim", "Homonim", "Hiponim", "Polisemi"], correct: 2, type: "ling" }
+    ];
+
+    function show(id) { document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+    function login() {
+        uData.n = document.getElementById('in-nama').value; uData.w = document.getElementById('in-wa').value;
+        if(!uData.n || !uData.w) return alert("Lengkapi data!");
+        document.getElementById('id-nama').innerText = uData.n; document.getElementById('id-wa').innerText = uData.w;
+        document.getElementById('id-initial').innerText = uData.n[0].toUpperCase(); show('sec-dash');
+    }
+    function authExam() { if(document.getElementById('exam-pass').value === "Ksk9") { document.getElementById('ex-user-nama').innerText = "Peserta: " + uData.n; show('sec-exam'); loadQ(); } else alert("Sandi Salah!"); }
+    
+    function loadQ() {
+        if(curQ >= bank.length) return finish();
+        timeLeft = 30; document.getElementById('timer').innerText = timeLeft + "s";
+        document.getElementById('ex-soal-pos').innerText = `Soal: ${curQ + 1} / 20`;
+        const q = bank[curQ];
+        document.getElementById('q-badge').innerText = q.mapel + " - " + q.mat;
+        document.getElementById('q-narasi').innerText = q.n || "Analisis narasi berikut:";
+        document.getElementById('q-text').innerText = (curQ + 1) + ". " + q.q;
+        const optCont = document.getElementById('q-options'); optCont.innerHTML = "";
+        q.options.forEach((o, i) => {
+            const b = document.createElement('button'); b.className = "option-btn"; b.innerText = o;
+            b.onclick = () => { if(i === q.correct) counts[q.type].c++; next(); };
+            optCont.appendChild(b);
+        });
+        clearInterval(clock); clock = setInterval(() => { timeLeft--; document.getElementById('timer').innerText = timeLeft + "s"; if(timeLeft <= 0) next(); }, 1000);
+    }
+    function next() { curQ++; loadQ(); }
+    function finish() {
+        clearInterval(clock); show('sec-res'); document.getElementById('res-id').innerText = uData.n + " | " + uData.w;
+        let sSastra = (counts.sastra.c / counts.sastra.t) * 100;
+        let sBahasa = (counts.bahasa.c / counts.bahasa.t) * 100;
+        let sLing = (counts.ling.c / counts.ling.t) * 100;
+        document.getElementById('s-sastra').innerText = Math.round(sSastra);
+        document.getElementById('s-bahasa').innerText = Math.round(sBahasa);
+        document.getElementById('s-ling').innerText = Math.round(sLing);
+        document.getElementById('s-total').innerText = Math.round((sSastra + sBahasa + sLing) / 3);
+    }
+</script>
+</body>
+</html>
